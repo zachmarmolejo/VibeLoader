@@ -53,6 +53,13 @@ make
 
 Output: `build/loader.exe`
 
+### Windows (Visual Studio)
+```cmd
+build.bat
+```
+
+Requires: x64 Native Tools Command Prompt for VS 2022+
+
 ## Usage
 
 ```cmd
@@ -104,8 +111,11 @@ The loader supports **MAC address obfuscation** for payload encoding. This techn
 Use the included `mac_encode.py` script:
 
 ```bash
-# Basic usage
+# Basic usage (colon separator)
 python3 mac_encode.py payload.bin macs.txt
+
+# With dash separator
+python3 mac_encode.py payload.bin macs.txt -
 
 # Example: Encode calc shellcode
 python3 mac_encode.py calc.bin calc_macs.txt
@@ -271,7 +281,7 @@ with open('test.bin', 'wb') as f:
 ## Project Structure
 
 ```
-shellcode_loader/
+VibeLoader/
 ├── include/              # Header files
 │   ├── loader.h
 │   ├── file_ops.h
@@ -282,8 +292,12 @@ shellcode_loader/
 │   ├── file_operations.c
 │   ├── execution_methods.c
 │   └── utils.c
+├── payloads/             # Test payloads
+│   ├── messagebox.bin
+│   └── mac.txt
 ├── build/                # Build output
-├── Makefile              # MinGW makefile
+├── Makefile              # Linux/MinGW cross-compile
+├── build.bat             # Windows VS build script
 ├── mac_encode.py         # MAC address encoder
 └── README.md
 ```
