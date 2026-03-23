@@ -1,0 +1,19 @@
+# Build output
+build/
+
+# Payloads
+*.bin
+*.raw
+
+# Claude
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
