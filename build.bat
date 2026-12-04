@@ -25,7 +25,7 @@ cl.exe /nologo /W4 /O2 /Zi ^
     ..\src\file_operations.c ^
     ..\src\execution_methods.c ^
     ..\src\utils.c ^
-    /link /OUT:loader.exe
+    /link /OUT:loader.exe ntdll.lib winhttp.lib cabinet.lib
 
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Compilation failed!
