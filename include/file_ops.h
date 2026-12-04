@@ -24,10 +24,12 @@ LOADER_ERROR ReadShellcode_MemoryMapped(
     SIZE_T* size
 );
 
-LOADER_ERROR ReadShellcode_Standard(
-    const char* filename,
-    unsigned char** buffer,
-    SIZE_T* size
+// MAC deobfuscation
+LOADER_ERROR DeobfuscateMACAddresses(
+    const unsigned char* macData,
+    SIZE_T macDataSize,
+    unsigned char** shellcode,
+    SIZE_T* shellcodeSize
 );
 
 // File validation
