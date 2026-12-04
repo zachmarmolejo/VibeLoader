@@ -13,9 +13,12 @@ BUILDDIR = build
 SOURCES = $(wildcard $(SRCDIR)/*.c)
 OBJECTS = $(SOURCES:$(SRCDIR)/%.c=$(BUILDDIR)/%.o)
 
-.PHONY: all clean
+.PHONY: all clean debug help
 
 all: $(BUILDDIR) $(TARGET)
+
+debug: CFLAGS += -DDEBUG -g
+debug: $(BUILDDIR) $(TARGET)
 
 $(BUILDDIR):
 	@mkdir -p $(BUILDDIR)
@@ -38,6 +41,7 @@ help:
 	@echo "OPSEC Shellcode Loader - Build System"
 	@echo ""
 	@echo "Targets:"
-	@echo "  all    - Build the loader (default)"
+	@echo "  all    - Build the loader (default, silent output)"
+	@echo "  debug  - Build with DEBUG output enabled"
 	@echo "  clean  - Remove build artifacts"
 	@echo "  help   - Show this message"
