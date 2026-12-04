@@ -48,6 +48,7 @@ typedef enum _LOADER_ERROR {
 // Configuration structure
 typedef struct _LOADER_CONFIG {
     char filename[MAX_PATH];
+    char stomp_dll[MAX_PATH];    // Target DLL for module stomping
     BOOL use_mac;                // TRUE = decode from MAC addresses
     EXECUTION_METHOD method;
     BOOL verbose;

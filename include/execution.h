@@ -10,12 +10,13 @@
 // Execution method functions
 LOADER_ERROR ExecuteShellcode(
     PSHELLCODE_CONTEXT ctx,
-    EXECUTION_METHOD method
+    EXECUTION_METHOD method,
+    const char* stomp_dll
 );
 
 LOADER_ERROR Execute_APC(unsigned char* shellcode, SIZE_T size);
 LOADER_ERROR Execute_Fiber(unsigned char* shellcode, SIZE_T size);
-LOADER_ERROR Execute_ModuleStomp(unsigned char* shellcode, SIZE_T size);
+LOADER_ERROR Execute_ModuleStomp(unsigned char* shellcode, SIZE_T size, const char* targetDll);
 
 // Memory preparation
 LOADER_ERROR PrepareExecutableMemory(

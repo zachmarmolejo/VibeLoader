@@ -1,0 +1,28 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, improvements ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW cross-compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64
+
+      - name: Build (release)
+        run: make
+
+      - name: Clean
+        run: make clean
+
+      - name: Build (debug)
+        run: make debug
